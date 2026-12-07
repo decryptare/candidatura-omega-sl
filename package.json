@@ -1,0 +1,18 @@
+{
+  "name": "friendmc-bot",
+  "version": "1.0.0",
+  "description": "Bot ufficiale del server FriendMC",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.0",
+    "dotenv": "^16.4.5"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
