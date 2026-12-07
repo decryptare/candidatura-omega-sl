@@ -18,7 +18,6 @@ const botTrap = require('./modules/botTrap');
 const verification = require('./modules/verification');
 const logs = require('./modules/logs');
 const staffMonitor = require('./modules/staffMonitor');
-const pex = require('./modules/pex');
 
 const safeRequire = (paths, label) => {
   for (const modPath of paths) {
@@ -82,8 +81,6 @@ const commandBuilders = [
   ['autorole.command', autorole.command],
   ['verification.command', verification.command],
   ['staffMonitor.command', staffMonitor.command],
-  ['pex.pexCommand', pex.pexCommand],
-  ['pex.depexCommand', pex.depexCommand],
 ];
 
 const slashCommands = commandBuilders
@@ -128,7 +125,6 @@ client.once(Events.ClientReady, async (readyClient) => {
 
 client.on(Events.InteractionCreate, async (interaction) => {
   if (await verification.handleInteraction(interaction)) return;
-  if (await pex.handleInteraction(interaction)) return;
   if (await staffMonitor.handleInteraction(interaction)) return;
   if (await autorole.handleInteraction(interaction)) return;
   if (await annuncio.handleInteraction(interaction)) return;
